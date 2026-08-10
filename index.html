@@ -136,70 +136,73 @@
   </div>
 
   <script>
-    let selectedJersey = '';
+  let selectedJersey = '';
 
-    function openOrder(jersey) {
-      selectedJersey = jersey;
-      
-      document.getElementById('selected-jersey-display').textContent = 'Selected: ' + jersey;
-      document.getElementById('order-form').classList.remove('hidden');
-      document.getElementById('loading-msg').classList.add('hidden');
-      
-      updateTotal();
-      document.getElementById('order-modal').classList.add('active');
-    }
-
-    function closeOrder() {
-      document.getElementById('order-modal').classList.remove('active');
-    }
-
-    function updateTotal() {
-      const styleSelect = document.getElementById('fstyle');
-      const unitPrice = parseInt(styleSelect.options[styleSelect.selectedIndex].getAttribute('data-price')) || 55;
-      const qty = parseInt(document.getElementById('fqty').value) || 1;
-      
-      const total = qty * unitPrice;
-      document.getElementById('total-price-display').textContent = 'RM ' + total;
-    }
-
-   document.getElementById('order-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-
-  // 1. Calculate price in RM
-  const styleSelect = document.getElementById('fstyle');
-  const unitPrice = parseInt(styleSelect.options[styleSelect.selectedIndex].getAttribute('data-price')) || 40;
-  const qty = parseInt(document.getElementById('fqty').value) || 1;
-  const totalInRM = qty * unitPrice; 
-
-  // 2. CONVERT TO SEN FOR TOYYIBPAY (Multiply by 100)
-  const totalInSen = totalInRM * 100; // e.g. RM 120 -> 12000 sen
-
-  // 3. Get customer info
-  const name = encodeURIComponent(document.getElementById('fname').value);
-  const email = encodeURIComponent(document.getElementById('femail').value);
-  const phone = encodeURIComponent(document.getElementById('fphone').value);
-
-  // 4. Select base bill URL depending on style
-  const selectedStyle = styleSelect.value;
-  let baseUrl = "https://toyyibpay.com/merdeka69-ss";
-
-  if (selectedStyle === "Long Sleeve") {
-    baseUrl = "https://toyyibpay.com/merdeka69-ls";
-  } else if (selectedStyle === "Muslimah") {
-    baseUrl = "https://toyyibpay.com/merdeka69-muslimah";
+  function openOrder(jersey) {
+    selectedJersey = jersey;
+    
+    document.getElementById('selected-jersey-display').textContent = 'Selected: ' + jersey;
+    document.getElementById('order-form').classList.remove('hidden');
+    document.getElementById('loading-msg').classList.add('hidden');
+    
+    updateTotal();
+    document.getElementById('order-modal').classList.add('active');
   }
 
-  // 5. Pass totalInSen instead of totalInRM!
-  const finalPaymentUrl = `${baseUrl}?billAmount=${totalInSen}&billName=${name}&billEmail=${email}&billExternalReferenceNo=${phone}`;
+  function closeOrder() {
+    document.getElementById('order-modal').classList.remove('active');
+  }
 
-  // 6. Show loading state & redirect
-  document.getElementById('order-form').classList.add('hidden');
-  document.getElementById('loading-msg').classList.remove('hidden');
+  function updateTotal() {
+    const styleSelect = document.getElementById('fstyle');
+    const unitPrice = parseInt(styleSelect.options[styleSelect.selectedIndex].getAttribute('data-price')) || 40;
+    const qty = parseInt(document.getElementById('fqty').value) || 1;
+    
+    const total = qty * unitPrice;
+    document.getElementById('total-price-display').textContent = 'RM ' + total;
+  }
 
-  setTimeout(() => {
-    window.location.href = finalPaymentUrl;
-  }, 1000);
-});
-  </script>
+  document.getElementById('order-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // 1. Get values & calculate price in Sen (RM x 100)
+    const styleSelect = document.getElementById('fstyle');
+    const unitPrice = parseInt(styleSelect.options[styleSelect.selectedIndex].getAttribute('data-price')) || 40;
+    const qty = parseInt(document.getElementById('fqty').value) || 1;
+    
+    const totalInRM = qty * unitPrice; 
+    const totalInSen = totalInRM * 100; // e.g. 2 pcs LS (RM 45 x 2 = 90) -> 9000 sen
+
+    // 2. Encode Customer Info
+    const name = encodeURIComponent(document.getElementById('fname').value);
+    const email = encodeURIComponent(document.getElementById('femail').value);
+    const phone = encodeURIComponent(document.getElementById('fphone').value);
+
+    // 3. Determine Base Bill Code
+    const selectedStyle = styleSelect.value;
+    let billCode = "merdeka69-ss";
+
+    if (selectedStyle === "Long Sleeve") {
+      billCode = "merdeka69-ls";
+    } else if (selectedStyle === "Muslimah") {
+      billCode = "merdeka69-muslimah";
+    }
+
+    // 4. Construct Final URL with Parameters
+    const finalPaymentUrl = `https://toyyibpay.com/${billCode}?billamount=${totalInSen}&billName=${name}&billEmail=${email}&billExternalReferenceNo=${phone}`;
+
+    // 5. Show Loading UI and Redirect
+    document.getElementById('order-form').classList.add('hidden');
+    document.getElementById('loading-msg').classList.remove('hidden');
+
+    setTimeout(() => {
+      window.location.href = finalPaymentUrl;
+    }, 1000);
+  });
+
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+</script>
  </body>
 </html>
