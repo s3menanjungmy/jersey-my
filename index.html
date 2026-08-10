@@ -27,29 +27,20 @@
       
       <div class="flex flex-wrap justify-center gap-6">
         
-        <!-- Single Jersey Card with Style Badges -->
+        <!-- Jersey Card -->
         <div data-template-id="card-2" class="canva-card w-full max-w-sm rounded-2xl overflow-hidden shadow-xl bg-slate-800 border border-slate-700 transition-transform duration-200 hover:scale-[1.02]">
-          <img data-template-id="jersey-2-img" src="assets/all.png" class="canva-image w-full h-80 object-cover" loading="lazy" alt="Merdeka 69">
+          <img data-template-id="jersey-2-img" src="assets/short-sleeve.png" class="canva-image w-full h-80 object-cover" loading="lazy" alt="Merdeka 69">
           
           <div class="p-6">
             <div class="flex justify-between items-start mb-2">
               <h3 data-template-id="jersey-2-name" class="canva-text font-bold text-xl text-white">Merdeka 69</h3>
               <span class="bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-semibold px-2.5 py-1 rounded-full">PRE-ORDER</span>
             </div>
-            
-            <p data-template-id="jersey-2-price" class="canva-text text-indigo-400 font-semibold text-lg">From RM 40 - RM 50</p>
-            
-            <!-- Style Availability Tags -->
-            <div class="flex gap-2 my-3 text-[11px] font-medium text-slate-300">
-              <span class="bg-slate-700/60 px-2 py-1 rounded-md border border-slate-600">Short Sleeve</span>
-              <span class="bg-slate-700/60 px-2 py-1 rounded-md border border-slate-600">Long Sleeve</span>
-              <span class="bg-slate-700/60 px-2 py-1 rounded-md border border-slate-600">Muslimah</span>
-            </div>
-
+            <p data-template-id="jersey-2-price" class="canva-text text-indigo-400 font-semibold text-xl">RM 36</p>
             <p class="text-xs text-slate-400 mt-1">Estimated Shipping: 3-4 weeks after pre-order closes.</p>
             
-            <button data-template-id="jersey-2-btn" class="canva-button mt-5 w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold transition duration-150 active:scale-95 shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2" onclick="openOrder('Merdeka 69')">
-              <span>Select Style & Pre-Order</span>
+            <button data-template-id="jersey-2-btn" class="canva-button mt-5 w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold transition duration-150 active:scale-95 shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2" onclick="openOrder('Merdeka 69', 36)">
+              <span>Pre-Order via FPX</span>
               <i data-lucide="shield-check" class="w-5 h-5"></i>
             </button>
           </div>
@@ -60,10 +51,10 @@
   </div>
 
   <footer class="text-center py-6 border-t border-slate-800">
-    <p data-template-id="footer-text" class="canva-text text-sm text-slate-400">© 2026 SEMENANJUNG. All rights reserved.</p>
+    <p data-template-id="footer-text" class="canva-text text-sm text-slate-400">© 2026 SƎMENANJUNG. All rights reserved.</p>
   </footer>
 
-  <!-- Order Modal -->
+  <!-- Order & FPX Modal -->
   <div id="order-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div data-template-id="modal-bg" class="canva-panel w-full max-w-md bg-slate-800 border border-slate-700 rounded-2xl p-6 relative shadow-2xl">
       <button onclick="closeOrder()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg bg-slate-700/50"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -85,16 +76,6 @@
           <input id="fphone" type="tel" required placeholder="+60 12-345 6789" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
         </div>
         
-        <!-- Style Selection Dropdown -->
-        <div>
-          <label class="canva-text text-xs text-slate-300 block mb-1 font-semibold" for="fstyle">Jersey Style / Cut</label>
-          <select id="fstyle" onchange="updateTotal()" required class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-500">
-            <option value="Short Sleeve" data-price="40" selected>Short Sleeve (RM 40)</option>
-            <option value="Long Sleeve" data-price="45">Long Sleeve (RM 45)</option>
-            <option value="Muslimah" data-price="47">Muslimah (RM 47)</option>
-          </select>
-        </div>
-
         <div class="flex gap-3">
           <div class="flex-1">
             <label class="canva-text text-xs text-slate-300 block mb-1 font-semibold" for="fsize">Size</label> 
@@ -104,13 +85,21 @@
               <option value="L">L</option> 
               <option value="XL">XL</option> 
               <option value="XXL">XXL</option> 
-              <option value="3XL">3XL</option> 
             </select>
           </div>
           <div class="w-28">
             <label class="canva-text text-xs text-slate-300 block mb-1 font-semibold" for="fqty">Quantity</label> 
             <input id="fqty" type="number" min="1" max="10" value="1" onchange="updateTotal()" required class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-500">
           </div>
+        </div>
+
+<!-- Dynamic Notice for Multi-quantity -->
+        <div id="qty-notice" class="hidden bg-amber-500/10 border border-amber-500/30 p-2.5 rounded-xl text-xs text-amber-300 space-y-1">
+          <p class="font-semibold flex items-center gap-1">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            Note for ordering <span id="notice-qty-count"></span> items:
+          </p>
+          <p class="text-[11px] opacity-90">Please complete separate checkout transactions on ToyyibPay for each piece to ensure correct tracking.</p>
         </div>
 
         <!-- Order Summary Box -->
@@ -136,73 +125,61 @@
   </div>
 
   <script>
-  let selectedJersey = '';
+    let selectedJersey = '';
+    let unitPrice = 55;
 
-  function openOrder(jersey) {
-    selectedJersey = jersey;
-    
-    document.getElementById('selected-jersey-display').textContent = 'Selected: ' + jersey;
-    document.getElementById('order-form').classList.remove('hidden');
-    document.getElementById('loading-msg').classList.add('hidden');
-    
-    updateTotal();
-    document.getElementById('order-modal').classList.add('active');
-  }
-
-  function closeOrder() {
-    document.getElementById('order-modal').classList.remove('active');
-  }
-
-  function updateTotal() {
-    const styleSelect = document.getElementById('fstyle');
-    const unitPrice = parseInt(styleSelect.options[styleSelect.selectedIndex].getAttribute('data-price')) || 40;
-    const qty = parseInt(document.getElementById('fqty').value) || 1;
-    
-    const total = qty * unitPrice;
-    document.getElementById('total-price-display').textContent = 'RM ' + total;
-  }
-
-  document.getElementById('order-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    // 1. Get values & calculate price in Sen (RM x 100)
-    const styleSelect = document.getElementById('fstyle');
-    const unitPrice = parseInt(styleSelect.options[styleSelect.selectedIndex].getAttribute('data-price')) || 40;
-    const qty = parseInt(document.getElementById('fqty').value) || 1;
-    
-    const totalInRM = qty * unitPrice; 
-    const totalInSen = totalInRM * 100; // e.g. 2 pcs LS (RM 45 x 2 = 90) -> 9000 sen
-
-    // 2. Encode Customer Info
-    const name = encodeURIComponent(document.getElementById('fname').value);
-    const email = encodeURIComponent(document.getElementById('femail').value);
-    const phone = encodeURIComponent(document.getElementById('fphone').value);
-
-    // 3. Determine Base Bill Code
-    const selectedStyle = styleSelect.value;
-    let billCode = "merdeka69-ss";
-
-    if (selectedStyle === "Long Sleeve") {
-      billCode = "merdeka69-ls";
-    } else if (selectedStyle === "Muslimah") {
-      billCode = "merdeka69-muslimah";
+    function openOrder(jersey, price) {
+      selectedJersey = jersey;
+      unitPrice = price;
+      
+      document.getElementById('selected-jersey-display').textContent = 'Selected: ' + jersey + ' (RM ' + price + ')';
+      document.getElementById('order-form').classList.remove('hidden');
+      document.getElementById('loading-msg').classList.add('hidden');
+      
+      updateTotal();
+      document.getElementById('order-modal').classList.add('active');
     }
 
-    // 4. Construct Final URL with Parameters
-    const finalPaymentUrl = `https://toyyibpay.com/${billCode}?billamount=${totalInSen}&billName=${name}&billEmail=${email}&billExternalReferenceNo=${phone}`;
+    function closeOrder() {
+      document.getElementById('order-modal').classList.remove('active');
+    }
 
-    // 5. Show Loading UI and Redirect
-    document.getElementById('order-form').classList.add('hidden');
-    document.getElementById('loading-msg').classList.remove('hidden');
+    function updateTotal() {
+      const qty = parseInt(document.getElementById('fqty').value) || 1;
+      const total = qty * unitPrice;
+      document.getElementById('total-price-display').textContent = 'RM ' + total;
 
-    setTimeout(() => {
-      window.location.href = finalPaymentUrl;
-    }, 1000);
-  });
+      // Show friendly note if quantity > 1
+      const qtyNotice = document.getElementById('qty-notice');
+      if (qty > 1) {
+        document.getElementById('notice-qty-count').textContent = qty;
+        qtyNotice.classList.remove('hidden');
+      } else {
+        qtyNotice.classList.add('hidden');
+      }
+    }
 
-  if (window.lucide) {
-    lucide.createIcons();
-  }
-</script>
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Show redirecting loading state
+      document.getElementById('order-form').classList.add('hidden');
+      document.getElementById('loading-msg').classList.remove('hidden');
+
+      // ------------------------------------------------------------------
+      // YOUR TOYYIBPAY LINK IS CONNECTED HERE:
+      // ------------------------------------------------------------------
+      const paymentGatewayUrl = "https://toyyibpay.com/jersey-merdeka69";
+
+      // Redirect to ToyyibPay checkout after 1 second
+      setTimeout(() => {
+        window.location.href = paymentGatewayUrl;
+      }, 1000);
+    });
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
  </body>
 </html>
